@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>まちの観察ノート</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><div class="wrap mast"><a href="./">まちの観察ノート</a><span>早稲田フィールドワーク</span></div></header>
+  <main class="wrap">
+    <section class="hero">
+      <div><h1 id="heading">まちの観察ノート</h1><p id="intro">活動日を選んで、写真と得点を記録しましょう。</p></div>
+      <div class="stamp" aria-hidden="true">街</div>
+    </section>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section id="entry" class="entry">
+      <form id="unlock" class="panel">
+        <h2>活動日に入る</h2>
+        <label>活動日<select name="date" required></select></label>
+        <label>パスワード<input type="password" name="password" required autocomplete="current-password" placeholder="活動日のパスワード"></label>
+        <label id="team-picker" hidden>チーム<select name="team" aria-label="チーム"></select></label>
+        <button>活動を開く <span aria-hidden="true">→</span></button>
+      </form>
+      <details class="panel" id="setup">
+        <summary>新しい活動日を登録</summary>
+        <form id="create">
+          <label id="organizer-key" hidden>主催者用の登録キー<input type="password" name="organizerKey" autocomplete="off" disabled></label>
+          <label>活動日<input type="date" name="date" required></label>
+          <label>活動名<input name="title" required maxlength="100" placeholder="早稲田まち歩き"></label>
+          <label>パスワード<input type="password" name="password" minlength="8" maxlength="128" required autocomplete="new-password" placeholder="8文字以上"></label>
+          <label>チーム名<input name="teams" required value="A班, B班" placeholder="A班, B班"><small>複数のチームはカンマで区切ります。</small></label>
+          <label>カードセット<select name="scoring"><option value="fieldwork">早稲田版（通常25枚＋オリジナル5枚）</option><option value="card">自由に登録</option></select></label>
+          <fieldset id="custom" hidden><legend>カードと配点</legend><div id="card-fields"></div><button type="button" id="add" class="secondary">＋ カードを追加</button></fieldset>
+          <button>活動日を登録</button>
+        </form>
+      </details>
+    </section>
+    <section id="activity" hidden>
+      <div class="activity-bar"><button id="back" class="secondary">← 活動日の選択へ</button><strong id="score"></strong></div>
+      <details id="rules" class="panel"><summary>採点ルールと実施案</summary>
+        <p>写真と位置を記録すると通常カード10点、オリジナル20点。詳細情報は追加5点。同じカテゴリーの5枚達成で20点、通常の全5カテゴリーから1枚以上達成で30点。OSM未登録は次回確認後に10点を加算します。</p>
+        <p id="schedule">12月8日の実施案は80分（説明10分、現地調査60分、集計5分、振り返り5分）。12月15日に既存のOSMデータを確認し、記録を活用します。</p>
+      </details>
+      <p id="breakdown"></p>
+      <h2>撮影するカードを選ぶ</h2>
+      <label id="filter">カテゴリー<select aria-label="カテゴリー"></select></label>
+      <div id="cards" class="cards"></div>
+      <section id="card-detail" class="panel" hidden></section>
+    </section>
+  </main>
+  <template id="card-field">
+    <div class="card-field">
+      <input aria-label="カード名" class="name" required maxlength="100" placeholder="カード名">
+      <input aria-label="配点" class="points" type="number" min="0" max="10000" required placeholder="点">
+      <button type="button" class="remove secondary" aria-label="カードを削除">×</button>
+    </div>
+  </template>
+</body>
+</html>

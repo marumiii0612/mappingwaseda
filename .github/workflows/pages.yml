@@ -1,0 +1,42 @@
+name: Publish the activity site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [public/**, .github/workflows/pages.yml]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Set the public API URL
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+        run: |
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs'
+          const url = process.env.SUPABASE_URL?.replace(/\/$/, '')
+          if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url ?? '')) {
+            throw new Error('Set SUPABASE_URL to the Supabase project URL.')
+          }
+          writeFileSync('public/deployment.js', 'export const apiBase = ' + JSON.stringify(url + '/functions/v1/activity') + '\n')
+          JS
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - uses: actions/deploy-pages@v4
+        id: publish

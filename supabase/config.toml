@@ -1,0 +1,4 @@
+project_id = "mappingwaseda"
+
+[functions.activity]
+verify_jwt = false
