@@ -35,6 +35,26 @@ jobs:
           }
           writeFileSync('public/deployment.js', 'export const apiBase = ' + JSON.stringify(url + '/functions/v1/activity') + '\n')
           JS
+      - name: Check the public registration API
+        run: |
+          node --input-type=module <<'JS'
+          import { apiBase } from './public/deployment.js'
+          const headers = { Origin: 'https://marumiii0612.github.io' }
+          for (const path of ['/api/config', '/api/dates']) {
+            try {
+              const response = await fetch(apiBase + path, { headers, signal: AbortSignal.timeout(10000) })
+              const cors = response.headers.get('access-control-allow-origin') === headers.Origin
+              if (response.ok && cors) {
+                console.log(path + ': OK')
+              } else {
+                const data = await response.json().catch(() => ({}))
+                console.log('::warning::' + path + ': HTTP ' + response.status + ', CORS=' + cors + ', code=' + (data.code || '') + ', error=' + (data.error || ''))
+              }
+            } catch (error) {
+              console.log('::warning::' + path + ': ' + error.message)
+            }
+          }
+          JS
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

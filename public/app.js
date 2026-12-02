@@ -47,9 +47,16 @@ function request(path, options = {}) {
 }
 
 async function api(path, options) {
-  const response = await request(path, options)
-  const data = await response.json()
-  if (!response.ok) throw new Error(data.error)
+  const unavailable = '写真と活動日の保存先に接続できません。主催者に連絡してください。'
+  let response
+  try {
+    response = await request(path, options)
+  } catch {
+    throw new Error(unavailable)
+  }
+  const data = await response.json().catch(() => null)
+  if (!response.ok) throw new Error(data?.error || unavailable)
+  if (data === null) throw new Error(unavailable)
   return data
 }
 
