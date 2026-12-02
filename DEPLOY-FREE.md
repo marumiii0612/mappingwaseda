@@ -16,7 +16,7 @@ GitHub Pages 用のリポジトリは公開設定にします。公開するの�
 ## 2. GitHub Pages を公開する
 
 1. ZIP を展開し、`.github`、`public`、`supabase` が直下に来るように GitHub リポジトリの `main` へ追加します。隠しフォルダーの `.github` も含めます。
-2. GitHub の **Settings → Secrets and variables → Actions → Variables** で、リポジトリ変数 `SUPABASE_URL` に Project URL を設定します。API キーを入力する必要はありません。
+2. 現在のプロジェクトURLは公開ワークフローに設定済みです。別のプロジェクトを使う場合は、GitHub の **Settings → Secrets and variables → Actions → Variables** のリポジトリ変数 `SUPABASE_URL` で上書きできます。
 3. **Settings → Pages** の **Source** で **GitHub Actions** を選びます。
 4. **Actions → Publish the activity site → Run workflow** を実行します。完了後に Pages が表示する URL を開きます。
 

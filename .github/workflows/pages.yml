@@ -25,7 +25,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Set the public API URL
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://nuutmamtfvwokkmbrnba.supabase.co' }}
         run: |
           node --input-type=module <<'JS'
           import { writeFileSync } from 'node:fs'
